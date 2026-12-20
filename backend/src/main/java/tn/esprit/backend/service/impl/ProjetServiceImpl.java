@@ -19,10 +19,16 @@ public class ProjetServiceImpl implements IProjetService {
         return projetRepository.save(projet);
     }
 
-    @Override
-    public Projet updateProjet(Projet projet) {
-        return projetRepository.save(projet);
-    }
+ @Override
+public Projet updateProjet(Projet projet) {
+    Projet projetExistant = projetRepository.findById(projet.getId())
+            .orElseThrow(() -> new RuntimeException("Projet introuvable"));
+
+    projetExistant.setSujet(projet.getSujet());
+
+    return projetRepository.save(projetExistant);
+}
+
 
     @Override
     public void deleteProjet(Long id) {

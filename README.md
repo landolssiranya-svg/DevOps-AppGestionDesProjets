@@ -70,9 +70,9 @@ Le backend se connecte à une base de données **MySQL**.
 Les paramètres de connexion se trouvent dans `backend/src/main/resources/application.properties` :
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/test_db?createDatabaseIfNotExist=true
-spring.datasource.username=root
-spring.datasource.password=root
+spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/test_db?createDatabaseIfNotExist=true}
+spring.datasource.username=${DB_USERNAME:root}
+spring.datasource.password=${DB_PASSWORD:}
 spring.jpa.hibernate.ddl-auto=update
 ```
 

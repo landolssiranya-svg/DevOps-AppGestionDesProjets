@@ -1,3 +1,4 @@
+
 package tn.esprit.backend.service.impl;
 
 import lombok.AllArgsConstructor;
@@ -21,7 +22,14 @@ public class EntrepriseServiceImpl implements IEntrepriseService {
 
     @Override
     public Entreprise updateEntreprise(Entreprise entreprise) {
-        return entrepriseRepository.save(entreprise);
+
+        Entreprise entrepriseExistante = entrepriseRepository.findById(entreprise.getId())
+                .orElseThrow(() -> new RuntimeException("Entreprise introuvable"));
+
+        entrepriseExistante.setNom(entreprise.getNom());
+        entrepriseExistante.setAdresse(entreprise.getAdresse());
+
+        return entrepriseRepository.save(entrepriseExistante);
     }
 
     @Override
@@ -39,3 +47,4 @@ public class EntrepriseServiceImpl implements IEntrepriseService {
         return entrepriseRepository.findAll();
     }
 }
+
